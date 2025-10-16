@@ -1,12 +1,12 @@
-# Backend Template
+# Dynamic Excel Sheet Generator
 
-A robust Node.js backend template built with Express.js, featuring comprehensive error handling, middleware setup, and MongoDB integration.
+A robust Node.js backend template built with Express.js, designed for generating dynamic Excel sheets using ExcelJS, featuring comprehensive error handling, middleware setup, and MongoDB integration for storing templates or data.
 
-## 📋 Table of Contents
+## Table of Contents
 
 - [Features](#features)
 - [Prerequisites](#prerequisites)
-- [Installation](#installation)
+- [Installation & Setup](#installation--setup)
 - [Configuration](#configuration)
 - [Usage](#usage)
 - [Project Structure](#project-structure)
@@ -16,184 +16,194 @@ A robust Node.js backend template built with Express.js, featuring comprehensive
 - [Next Steps](#next-steps)
 - [Contributing](#contributing)
 
-## <a name="features"></a>✨ Features
+## Features
 
-- **Express.js** framework for building RESTful APIs
-- **MongoDB** integration with Mongoose ODM
-- **Comprehensive error handling** with custom error classes
-- **Environment-based configuration** using dotenv
-- **Development logging** with Morgan
-- **Async error handling** utilities
-- **Production-ready** error responses
+- Express.js framework for building RESTful APIs
+- ExcelJS for creating dynamic Excel spreadsheets
+- MongoDB integration with Mongoose ODM
+- Comprehensive error handling with custom error classes
+- Environment-based configuration using dotenv
+- Development logging with Morgan
+- Async error handling utilities
+- Production-ready error responses
 
-## <a name="prerequisites"></a>🚀 Prerequisites
+## Prerequisites
 
-Before you begin, ensure you have the following installed on your machine:
+- Node.js (version 14 or higher)
+- npm (Node Package Manager)
+- MongoDB (local installation or MongoDB Atlas account)
 
-- **Node.js** (version 14 or higher)
-- **npm** (Node Package Manager)
-- **MongoDB** (local installation or MongoDB Atlas account)
+## Installation & Setup
 
-## <a name="installation"></a>📦 Installation
+Clone the repository and enter the folder:
 
-1. **Clone the repository** (or download the template):
-   ```bash
-   git clone https://github.com/ShimanshuChauhan/backend-template.git
-   cd backend-template
-   ```
+```bash
+git clone https://github.com/ShimanshuChauhan/dynamic-excel-generator.git
+cd dynamic-excel-generator
+```
 
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
+Install dependencies:
 
-3. **Create environment configuration file**:
-   ```bash
-   # Create config.env file in the root directory
-   touch config.env
-   ```
+```bash
+npm install
+```
 
-## <a name="configuration"></a>⚙️ Configuration
+Create environment configuration file:
 
-Create a `config.env` file in the root directory and add the following environment variables:
+```bash
+touch config.env
+```
+
+Add environment variables in `config.env`:
 
 ```env
 NODE_ENV=development
 PORT=3000
-DATABASE= mongodb+srv://shivanshuchauhan699:<PASSWORD>@cluster0.fsm1x.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
-DATABASE_PASSWORD = password
-# Add other environment variables as needed
+DATABASE_URI=mongodb+srv://username:<PASSWORD>@cluster0.mongodb.net/?retryWrites=true&w=majority
 ```
 
-### Environment Variables
+Replace `<PASSWORD>` with your MongoDB password.  
+`NODE_ENV` can be `development` or `production`.  
+`PORT` is the server port (default 3000).  
+`DATABASE_URI` is your MongoDB connection string.
 
-- `NODE_ENV`: Set to `development` for detailed error messages, `production` for generic error responses
-- `PORT`: Port number for the server (default: 3000)
-- `DATABASE_URI`: MongoDB connection string
-- Replace database password with `<PASSWORD>`
+## Usage
 
-## <a name="usage"></a>🏃‍♂️ Usage
-
-### Starting the Development Server
+Start the server:
 
 ```bash
-# Start the server
 node server.js
 ```
 
-The server will start and you should see:
-- Server running on the specified port
-- Console message confirming the server is running
-- Access the basic endpoint at `http://localhost:3000/`
-
-### Basic API Endpoint
-
-The template includes a basic GET endpoint:
-- **GET** `/` - Returns "Server is running" message
-
-## <a name="project-structure"></a>📁 Project Structure
+Server will run at:
 
 ```
-backend-template/
-├── server.js                 # Main server file with database connection
-├── app.js                    # Express application setup
-├── package.json              # Project dependencies and scripts
-├── config.env               # Environment variables (create this)
-├── controller/
-│   └── errorController.js   # Global error handling middleware
-└── utils/
-    ├── appError.js          # Custom error class
-    └── catchAsync.js        # Async error handling utility
+http://localhost:3000/
 ```
 
-### File Descriptions
+### API Endpoints
 
-- **`server.js`**: Main server file that handles database connection and starts the Express application
-- **`app.js`**: Express application setup with middleware configuration
-- **`controller/errorController.js`**: Global error handling middleware with environment-specific responses
-- **`utils/appError.js`**: Custom error class for operational errors
-- **`utils/catchAsync.js`**: Utility function to catch async errors in route handlers
+| Method | Endpoint          | Description                                             |
+| ------ | ----------------- | ------------------------------------------------------- |
+| GET    | `/`               | Returns "Server is running"                             |
+| POST   | `/generate-excel` | Accepts JSON data and returns a downloadable Excel file |
 
-## <a name="error-handling"></a>🔧 Error Handling
-
-This template includes a comprehensive error handling system:
-
-### Custom Error Class (`AppError`)
-```javascript
-import AppError from './utils/appError.js';
-
-// Example usage
-const error = new AppError('Resource not found', 404);
-```
-
-### Async Error Handling (`catchAsync`)
-```javascript
-import catchAsync from './utils/catchAsync.js';
-
-// Example usage in route handlers
-app.get('/api/data', catchAsync(async (req, res, next) => {
-  // Your async code here
-  const data = await someAsyncOperation();
-  res.json(data);
-}));
-```
-
-### Environment-Based Error Responses
-
-- **Development**: Detailed error information including stack traces
-- **Production**: Generic error messages for security
-
-## <a name="available-scripts"></a>📜 Available Scripts
-
-Currently available scripts in `package.json`:
-
-```bash
-npm test    # Placeholder test script
-```
-
-### Recommended Additional Scripts
-
-Add these to your `package.json` scripts section:
+Example request payload:
 
 ```json
 {
-  "scripts": {
-    "start": "nodemon server.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
-  }
+	"sheetName": "SalesData",
+	"columns": ["Product", "Quantity", "Price"],
+	"data": [
+		["Laptop", 10, 900],
+		["Phone", 20, 500]
+	]
 }
 ```
 
-## <a name="dependencies"></a>📚 Dependencies
+### Example Output (Excel Sheet)
 
-### Production Dependencies
-- **express**: Web framework for Node.js
-- **mongoose**: MongoDB object modeling for Node.js
-- **dotenv**: Environment variable loader
+| Product | Quantity | Price |
+| ------- | -------- | ----- |
+| Laptop  | 10       | 900   |
+| Phone   | 20       | 500   |
 
-### Development Dependencies
-- **morgan**: HTTP request logger middleware
-- **nodemon**: Automatically restarts the server when file changes are detected during development 
+This mapping is automatically generated from your JSON payload using ExcelJS.
 
-## <a name="next-steps"></a>🚀 Next Steps
+## Project Structure
 
-After setting up the template, you can:
+```
+dynamic-excel-generator/
+├── server.js                 # Main server file with DB connection
+├── app.js                    # Express app setup
+├── package.json              # Dependencies & scripts
+├── config.env                # Environment variables
+├── controller/
+│   └── excelController.js    # Excel generation logic
+├── routes/
+│   └── excelRoutes.js        # API routes for Excel
+└── utils/
+    ├── appError.js           # Custom error class
+    └── catchAsync.js         # Async error handling
+```
 
-1. **Add routes**: Create route files in a `routes/` directory
-2. **Add models**: Create Mongoose models in a `models/` directory
-3. **Add controllers**: Expand the `controller/` directory with business logic
-4. **Add middleware**: Create custom middleware in a `middleware/` directory
-5. **Add validation**: Implement request validation (consider using Joi or express-validator)
-6. **Add authentication**: Implement JWT-based authentication
-7. **Add testing**: Set up Jest or Mocha for testing
+## Error Handling
 
-## <a name="contributing"></a>🤝 Contributing
+**Custom Error Class (`AppError`):**
+
+```javascript
+import AppError from './utils/appError.js';
+
+const error = new AppError('Resource not found', 404);
+```
+
+**Async Error Handling (`catchAsync`):**
+
+```javascript
+import catchAsync from './utils/catchAsync.js';
+
+app.post(
+	'/generate-excel',
+	catchAsync(async (req, res, next) => {
+		// Excel generation logic
+	})
+);
+```
+
+**Error Environments:**
+
+- **Development:** Detailed error info
+- **Production:** Generic messages
+
+## Available Scripts
+
+Add to `package.json`:
+
+```json
+"scripts": {
+  "start": "nodemon server.js",
+  "test": "echo \"Error: no test specified\" && exit 1"
+}
+```
+
+Run the project:
+
+```bash
+npm start
+```
+
+## Dependencies
+
+| Package  | Purpose                |
+| -------- | ---------------------- |
+| express  | Web framework          |
+| mongoose | MongoDB ODM            |
+| dotenv   | Environment variables  |
+| exceljs  | Excel file generation  |
+| morgan   | Logging                |
+| nodemon  | Dev server auto-reload |
+
+Install all dependencies at once:
+
+```bash
+npm install express mongoose dotenv exceljs morgan nodemon
+```
+
+## Next Steps
+
+- Add more API routes for different Excel templates
+- Add validation for request data (Joi / express-validator)
+- Implement authentication if required (JWT)
+- Add unit and integration tests
+- Deploy to cloud (Render, Railway, Heroku, or Vercel)
+
+## Contributing
 
 1. Fork the repository
 2. Create a feature branch
 3. Commit your changes
-4. Push to the branch
-5. Create a Pull Request
+4. Push to your branch
+5. Open a Pull Request
 
 ---
 
